@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<aside class="sidebar" id="sidebar">
+    <a class="brand" href="${pageContext.request.contextPath}/">
+        <span class="brand-mark">PT</span>
+        <span><b>QUẢN LÝ HỌC PHÍ</b><small>STUDENT FINANCE PORTAL</small></span>
+    </a>
+    <nav class="side-nav">
+        <c:if test="${sessionScope.currentUser == null || sessionScope.currentUser.roleKey == 'student'}">
+            <div class="nav-caption">SINH VIÊN</div>
+            <a class="nav-link" data-page="fees" data-role="student" href="${pageContext.request.contextPath}/fees.jsp"><span>▤</span> Tra cứu học phí</a>
+            <a class="nav-link" data-page="history" data-role="student" href="${pageContext.request.contextPath}/history.jsp"><span>◷</span> Lịch sử &amp; Biên lai</a>
+            <a class="nav-link" data-page="support-student" data-role="student" href="${pageContext.request.contextPath}/support-student.jsp"><span>☏</span> Yêu cầu hỗ trợ</a>
+        </c:if>
+
+        <c:if test="${sessionScope.currentUser.roleKey == 'admin'}">
+            <div class="nav-caption">HỆ THỐNG</div>
+            <a class="nav-link" data-page="accounts" data-role="admin" href="${pageContext.request.contextPath}/accounts.jsp"><span>♙</span> Quản lý tài khoản</a>
+        </c:if>
+
+        <div class="nav-caption">TÀI KHOẢN</div>
+        <a class="nav-link logout-link" href="${pageContext.request.contextPath}/logout"><span>↪</span> Đăng xuất</a>
+    </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>

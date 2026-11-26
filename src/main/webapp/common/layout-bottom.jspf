@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+        </div>
+        <footer class="footer">HỆ THỐNG THÔNG TIN QUẢN LÝ THANH TOÁN HỌC PHÍ VÀ PHÍ DỊCH VỤ CHO SINH VIÊN</footer>
+    </main>
+</div>
+<div class="toast" id="toast"></div>
+</body>
+</html>

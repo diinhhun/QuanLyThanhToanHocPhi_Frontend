@@ -1,0 +1,29 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Mở menu">☰</button>
+        <div class="breadcrumb">Cổng thông tin <span>/</span> <b><%= request.getAttribute("pageTitle") == null ? "Tổng quan" : request.getAttribute("pageTitle") %></b></div>
+    </div>
+    <div class="topbar-right">
+        <div class="avatar" id="userAvatar">
+            <c:choose>
+                <c:when test="${sessionScope.currentUser.roleKey == 'admin'}">AD</c:when>
+                <c:when test="${sessionScope.currentUser.roleKey == 'staff'}">CB</c:when>
+                <c:otherwise>SV</c:otherwise>
+            </c:choose>
+        </div>
+        <div class="user-meta">
+            <b id="topUserName"><c:out value="${sessionScope.currentUser.hoTen != null ? sessionScope.currentUser.hoTen : 'Người dùng'}" /></b>
+            <small id="topUserCode">
+                <c:choose>
+                    <c:when test="${sessionScope.currentUser.roleKey == 'student'}">
+                        <c:out value="${sessionScope.currentUser.maNguoiDung}" />
+                    </c:when>
+                    <c:when test="${sessionScope.currentUser.roleKey == 'admin'}">Quản trị viên</c:when>
+                    <c:otherwise>Bộ phận hỗ trợ</c:otherwise>
+                </c:choose>
+            </small>
+        </div>
+    </div>
+</header>

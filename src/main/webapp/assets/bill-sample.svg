@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="400" height="260" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="20" y="20" width="360" height="50" rx="8" fill="#1e40af"/>
+  <text x="35" y="52" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold">BIÊN LAI / ẢNH CHỤP GIAO DỊCH</text>
+  <text x="35" y="105" fill="#334155" font-family="sans-serif" font-size="13">Cổng thanh toán: <tspan font-weight="bold">VietQR / Ngân hàng</tspan></text>
+  <text x="35" y="135" fill="#334155" font-family="sans-serif" font-size="13">Trạng thái: <tspan fill="#dc2626" font-weight="bold">Giao dịch trừ tiền nhưng cổng chưa ghi nhận</tspan></text>
+  <text x="35" y="165" fill="#334155" font-family="sans-serif" font-size="13">Thời gian: <tspan font-weight="bold">2026-11-24 03:32:04</tspan></text>
+  <line x1="35" y1="190" x2="365" y2="190" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="35" y="225" fill="#64748b" font-family="sans-serif" font-size="12">Ảnh minh chứng đính kèm yêu cầu tra soát</text>
+  <rect x="300" y="205" width="65" height="30" rx="6" fill="#22c55e"/>
+  <text x="312" y="225" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">ĐÃ TRỪ</text>
+</svg>
+

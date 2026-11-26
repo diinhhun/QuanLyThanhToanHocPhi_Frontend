@@ -1,0 +1,14 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title><%= request.getAttribute("pageTitle") == null ? "Hệ thống quản lý học phí" : request.getAttribute("pageTitle") %> | QL Thanh toán học phí</title>
+    <%@ include file="/common/head.jspf" %>
+    <script src="${pageContext.request.contextPath}/assets/js/auth-guard.js"></script>
+</head>
+<body class="auth-pending" data-required-role="<%= request.getAttribute("requiredRole") == null ? "student" : request.getAttribute("requiredRole") %>" data-page="<%= request.getAttribute("pageKey") == null ? "" : request.getAttribute("pageKey") %>">
+<div class="app-shell">
+    <%@ include file="/common/sidebar.jspf" %>
+    <main class="main-area">
+        <%@ include file="/common/header.jspf" %>
+        <div class="page-content">
