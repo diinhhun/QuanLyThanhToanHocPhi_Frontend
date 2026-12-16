@@ -170,7 +170,7 @@
 
     document.getElementById('failedTxCount').textContent = failed.length + ' giao dịch thất bại';
     txBox.innerHTML = failed.length ? failed.map(tx => {
-      const ticket = tickets.find(t => (t.noiDungYeuCau || '').includes(tx.maGiaoDich));
+      const ticket = tickets.find(t => t.maGiaoDichLienQuan === tx.maGiaoDich || (t.noiDungYeuCau || '').includes(tx.maGiaoDich));
       const note = ticket ? (ticket.trangThaiYeuCau === 'CHO_TIEP_NHAN' ? 'Đã gửi yêu cầu · Chờ tiếp nhận' : ticket.trangThaiYeuCau === 'DANG_XU_LY' ? 'Đã có phản hồi từ cán bộ · Đang xử lý' : 'Yêu cầu đã giải quyết') : 'Trạng thái: Thất bại';
       const noteClass = ticket ? 'linked' : 'reason';
 
@@ -226,7 +226,7 @@
 
   window.handleSupportTransaction = function (code) {
     const tickets = cachedStudentData.tickets || [];
-    const ticket = tickets.find(t => (t.noiDungYeuCau || '').includes(code));
+    const ticket = tickets.find(t => t.maGiaoDichLienQuan === code || (t.noiDungYeuCau || '').includes(code));
     if (ticket) {
       switchSupportTab('tickets');
       notify('Giao dịch này đã có yêu cầu ' + ticket.maYeuCauHoTro + '. Mở mục “Yêu cầu của tôi” để xem chi tiết.');
@@ -401,6 +401,22 @@
       assignee.hidden = !t.phanHoiHoTro && !t.tenNguoiXuLy;
       const b = assignee.querySelector('b');
       if (b) b.textContent = t.tenNguoiXuLy ? t.tenNguoiXuLy : (t.phanHoiHoTro ? 'Cán bộ hỗ trợ' : 'Chưa tiếp nhận');
+    }
+
+    const txCard = document.getElementById('studentTxCard');
+    const txInfo = document.getElementById('studentTxInfo');
+    if (txCard && txInfo) {
+      if (t.maGiaoDichLienQuan) {
+        const linkedTx = (cachedStudentData.failedTransactions || []).find(tx => tx.maGiaoDich === t.maGiaoDichLienQuan);
+        txCard.hidden = false;
+        txInfo.innerHTML = '<dt>Mã giao dịch</dt><dd><code>' + safe(t.maGiaoDichLienQuan) + '</code></dd>' +
+          (linkedTx ? '<dt>Khoản thu</dt><dd>' + safe(linkedTx.tenKhoanThu || '—') + '</dd>' +
+            '<dt>Số tiền</dt><dd>' + (typeof vnd === 'function' ? vnd(linkedTx.soTien) : linkedTx.soTien + ' ₫') + '</dd>' +
+            '<dt>Thời gian giao dịch</dt><dd>' + safe(linkedTx.thoiGianGiaoDich || '—') + '</dd>' : '');
+      } else {
+        txCard.hidden = true;
+        txInfo.innerHTML = '';
+      }
     }
 
     const messages = [];

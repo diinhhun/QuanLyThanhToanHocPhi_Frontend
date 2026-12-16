@@ -164,6 +164,7 @@ public class SupportServlet extends HttpServlet {
 
         SupportRequest sr = new SupportRequest();
         sr.setMaNguoiDung(user.getMaNguoiDung());
+        sr.setMaGiaoDichLienQuan(txCode != null && !txCode.trim().isEmpty() ? txCode.trim() : null);
         sr.setNoiDungYeuCau(fullContent);
         sr.setDuongDanAnhBill(savedBillPath);
         sr.setThoiGianGuiYeuCau(new Timestamp(System.currentTimeMillis()));

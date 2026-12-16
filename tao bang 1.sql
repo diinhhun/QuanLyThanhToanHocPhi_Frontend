@@ -126,10 +126,11 @@ CREATE TABLE dbo.BIEN_LAI (
 );
 GO
 
--- 2.8. Bảng YEU_CAU_HO_TRO (Đúng 8 cột theo mục 3.1.8 & D.1.3)
+-- 2.8. Bảng YEU_CAU_HO_TRO
 CREATE TABLE dbo.YEU_CAU_HO_TRO (
     MA_YEU_CAU_HO_TRO     VARCHAR(20)  NOT NULL,
     MA_NGUOI_DUNG         VARCHAR(20)  NOT NULL,
+    MA_GIAO_DICH          VARCHAR(20)  NULL,
     NOI_DUNG_YEU_CAU      NTEXT        NOT NULL,
     DUONG_DAN_ANH_BILL    VARCHAR(255) NULL,
     THOI_GIAN_GUI_YEU_CAU DATETIME     NOT NULL,
@@ -139,6 +140,8 @@ CREATE TABLE dbo.YEU_CAU_HO_TRO (
     CONSTRAINT PK_YEU_CAU_HO_TRO PRIMARY KEY (MA_YEU_CAU_HO_TRO),
     CONSTRAINT FK_YCHT_SINH_VIEN FOREIGN KEY (MA_NGUOI_DUNG)
         REFERENCES dbo.SINH_VIEN (MA_NGUOI_DUNG),
+    CONSTRAINT FK_YCHT_GIAO_DICH FOREIGN KEY (MA_GIAO_DICH)
+        REFERENCES dbo.GIAO_DICH_THANH_TOAN (MA_GIAO_DICH),
     CONSTRAINT CK_YCHT_TRANG_THAI CHECK (TRANG_THAI_YEU_CAU IN ('CHO_TIEP_NHAN', 'DANG_XU_LY', 'DA_GIAI_QUYET'))
 );
 GO
@@ -240,10 +243,10 @@ VALUES
 GO
 
 -- 3.8. BẢNG YEU_CAU_HO_TRO (Đúng 3 trạng thái CHO_TIEP_NHAN / DANG_XU_LY / DA_GIAI_QUYET, chỉ nhắc tới cổng thanh toán QR)
-INSERT INTO dbo.YEU_CAU_HO_TRO (MA_YEU_CAU_HO_TRO, MA_NGUOI_DUNG, NOI_DUNG_YEU_CAU, DUONG_DAN_ANH_BILL, THOI_GIAN_GUI_YEU_CAU, TRANG_THAI_YEU_CAU, PHAN_HOI_HO_TRO, THOI_GIAN_PHAN_HOI)
+INSERT INTO dbo.YEU_CAU_HO_TRO (MA_YEU_CAU_HO_TRO, MA_NGUOI_DUNG, MA_GIAO_DICH, NOI_DUNG_YEU_CAU, DUONG_DAN_ANH_BILL, THOI_GIAN_GUI_YEU_CAU, TRANG_THAI_YEU_CAU, PHAN_HOI_HO_TRO, THOI_GIAN_PHAN_HOI)
 VALUES
     -- YC01: Đang xử lý, gắn với giao dịch thất bại GD202610180002 (mã tham chiếu B3NH68WD2C)
-    ('YC01', 'B24DCTC107',
+    ('YC01', 'B24DCTC107', 'GD202610180002',
      N'Em quét mã QR thanh toán bảo hiểm y tế lúc 9:42 ngày 18/10 (Mã GD: GD202610180002), tài khoản ngân hàng đã bị trừ 631.800 đ nhưng hệ thống báo giao dịch thất bại. Nhờ bộ phận kiểm tra giúp em.',
      '/storage/bills/bill_yc01.jpg',
      '2026-10-18 10:05:00',
@@ -252,7 +255,7 @@ VALUES
      '2026-10-18 14:30:00'),
 
     -- YC02: Chờ tiếp nhận, gắn với giao dịch thất bại GD202610240006 (mã tham chiếu HAC7YBUTVA)
-    ('YC02', 'B24DCTC107',
+    ('YC02', 'B24DCTC107', 'GD202610240006',
      N'Em đã thực hiện quét mã QR thanh toán lệ phí thi lại 200.000 đ lúc 10:13 (Mã GD: GD202610240006), ứng dụng ngân hàng báo trừ tiền nhưng cổng ghi thất bại. Nhờ nhà trường hỗ trợ kiểm tra.',
      '/storage/bills/bill_yc02.png',
      '2026-10-24 11:01:00',
@@ -261,7 +264,7 @@ VALUES
      NULL),
 
     -- YC03: Đã giải quyết hoàn tất cho sinh viên Trần Thanh Bình
-    ('YC03', 'B24DCTC088',
+    ('YC03', 'B24DCTC088', 'GD202610200001',
      N'Em quét mã QR nộp Học phí Học kỳ 1 (2026-2027) (Mã GD: GD202610200001) nhưng chưa tải được tệp PDF biên lai điện tử, kính nhờ bộ phận hỗ trợ kiểm tra giúp em.',
      '/storage/bills/bill_yc03.jpg',
      '2026-10-22 08:30:00',

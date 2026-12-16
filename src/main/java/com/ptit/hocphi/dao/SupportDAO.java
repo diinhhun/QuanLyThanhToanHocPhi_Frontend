@@ -42,7 +42,7 @@ public class SupportDAO {
 
     public List<SupportRequest> getRequestsByStudent(String maSinhVien) {
         List<SupportRequest> list = new ArrayList<>();
-        String sql = "SELECT y.MA_YEU_CAU_HO_TRO, y.MA_NGUOI_DUNG, y.NOI_DUNG_YEU_CAU, " +
+        String sql = "SELECT y.MA_YEU_CAU_HO_TRO, y.MA_NGUOI_DUNG, y.MA_GIAO_DICH, y.NOI_DUNG_YEU_CAU, " +
                 "y.DUONG_DAN_ANH_BILL, y.THOI_GIAN_GUI_YEU_CAU, y.TRANG_THAI_YEU_CAU, " +
                 "y.PHAN_HOI_HO_TRO, y.THOI_GIAN_PHAN_HOI, " +
                 "u.HO_TEN, u.EMAIL, u.SO_DIEN_THOAI, s.MA_LOP " +
@@ -73,7 +73,7 @@ public class SupportDAO {
 
     public List<SupportRequest> getAllRequests(String statusFilter, String staffId) {
         List<SupportRequest> list = new ArrayList<>();
-        StringBuilder sql = new StringBuilder("SELECT y.MA_YEU_CAU_HO_TRO, y.MA_NGUOI_DUNG, y.NOI_DUNG_YEU_CAU, " +
+        StringBuilder sql = new StringBuilder("SELECT y.MA_YEU_CAU_HO_TRO, y.MA_NGUOI_DUNG, y.MA_GIAO_DICH, y.NOI_DUNG_YEU_CAU, " +
                 "y.DUONG_DAN_ANH_BILL, y.THOI_GIAN_GUI_YEU_CAU, y.TRANG_THAI_YEU_CAU, " +
                 "y.PHAN_HOI_HO_TRO, y.THOI_GIAN_PHAN_HOI, " +
                 "u.HO_TEN, u.EMAIL, u.SO_DIEN_THOAI, s.MA_LOP " +
@@ -132,7 +132,7 @@ public class SupportDAO {
     }
 
     public SupportRequest getRequestById(String maYeuCau) {
-        String sql = "SELECT y.MA_YEU_CAU_HO_TRO, y.MA_NGUOI_DUNG, y.NOI_DUNG_YEU_CAU, " +
+        String sql = "SELECT y.MA_YEU_CAU_HO_TRO, y.MA_NGUOI_DUNG, y.MA_GIAO_DICH, y.NOI_DUNG_YEU_CAU, " +
                 "y.DUONG_DAN_ANH_BILL, y.THOI_GIAN_GUI_YEU_CAU, y.TRANG_THAI_YEU_CAU, " +
                 "y.PHAN_HOI_HO_TRO, y.THOI_GIAN_PHAN_HOI, " +
                 "u.HO_TEN, u.EMAIL, u.SO_DIEN_THOAI, s.MA_LOP " +
@@ -182,25 +182,47 @@ public class SupportDAO {
         return "YC" + (System.currentTimeMillis() % 10000);
     }
 
+    private boolean transactionExists(Connection conn, String maGiaoDich) throws SQLException {
+        if (maGiaoDich == null || maGiaoDich.trim().isEmpty()) return false;
+        String sql = "SELECT 1 FROM dbo.GIAO_DICH_THANH_TOAN WHERE MA_GIAO_DICH = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, maGiaoDich.trim());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     public boolean createRequest(SupportRequest req) throws SQLException {
         if (req.getMaYeuCauHoTro() == null || req.getMaYeuCauHoTro().isEmpty()) {
             req.setMaYeuCauHoTro(getNextId());
         }
-        String sql = "INSERT INTO dbo.YEU_CAU_HO_TRO (MA_YEU_CAU_HO_TRO, MA_NGUOI_DUNG, NOI_DUNG_YEU_CAU, " +
+        String sql = "INSERT INTO dbo.YEU_CAU_HO_TRO (MA_YEU_CAU_HO_TRO, MA_NGUOI_DUNG, MA_GIAO_DICH, NOI_DUNG_YEU_CAU, " +
                 "DUONG_DAN_ANH_BILL, THOI_GIAN_GUI_YEU_CAU, TRANG_THAI_YEU_CAU) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+                "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         Connection conn = null;
         PreparedStatement ps = null;
         try {
             conn = DBConnection.getConnection();
+            String validTx = null;
+            if (transactionExists(conn, req.getMaGiaoDichLienQuan())) {
+                validTx = req.getMaGiaoDichLienQuan().trim();
+            }
+            req.setMaGiaoDichLienQuan(validTx);
+
             ps = conn.prepareStatement(sql);
             ps.setString(1, req.getMaYeuCauHoTro());
             ps.setString(2, req.getMaNguoiDung());
-            ps.setString(3, req.getNoiDungYeuCau());
-            ps.setString(4, req.getDuongDanAnhBill());
-            ps.setTimestamp(5, req.getThoiGianGuiYeuCau() != null ? req.getThoiGianGuiYeuCau() : new Timestamp(System.currentTimeMillis()));
-            ps.setString(6, req.getTrangThaiYeuCau() != null ? req.getTrangThaiYeuCau() : "CHO_TIEP_NHAN");
+            if (validTx != null) {
+                ps.setString(3, validTx);
+            } else {
+                ps.setNull(3, Types.VARCHAR);
+            }
+            ps.setString(4, req.getNoiDungYeuCau());
+            ps.setString(5, req.getDuongDanAnhBill());
+            ps.setTimestamp(6, req.getThoiGianGuiYeuCau() != null ? req.getThoiGianGuiYeuCau() : new Timestamp(System.currentTimeMillis()));
+            ps.setString(7, req.getTrangThaiYeuCau() != null ? req.getTrangThaiYeuCau() : "CHO_TIEP_NHAN");
             return ps.executeUpdate() > 0;
         } finally {
             DBConnection.close(ps, conn);
@@ -349,6 +371,9 @@ public class SupportDAO {
         SupportRequest s = new SupportRequest();
         s.setMaYeuCauHoTro(rs.getString("MA_YEU_CAU_HO_TRO"));
         s.setMaNguoiDung(rs.getString("MA_NGUOI_DUNG"));
+        try {
+            s.setMaGiaoDichLienQuan(rs.getString("MA_GIAO_DICH"));
+        } catch (SQLException ignored) {}
         s.setNoiDungYeuCau(rs.getString("NOI_DUNG_YEU_CAU"));
         s.setDuongDanAnhBill(rs.getString("DUONG_DAN_ANH_BILL"));
         s.setThoiGianGuiYeuCau(rs.getTimestamp("THOI_GIAN_GUI_YEU_CAU"));

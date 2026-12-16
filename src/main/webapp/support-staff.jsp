@@ -12,5 +12,5 @@
  <section class="panel support-staff-list-panel"><div class="panel-heading"><div><h3>Danh sách yêu cầu</h3><p>Chọn một yêu cầu để xem thông tin và xử lý</p></div></div><div id="staffTicketList" class="support-staff-list"></div></section>
  <section class="panel support-staff-detail-panel"><div id="staffTicketDetail" class="empty-state"><div>☏</div><h3>Chưa chọn yêu cầu</h3><p>Chọn một yêu cầu ở danh sách bên trái để xem nội dung sinh viên gửi.</p></div></section>
 </div>
-<script src="${pageContext.request.contextPath}/assets/js/support-flow.js?v=2.4" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/support-flow.js?v=2.5" defer></script>
 <%@ include file="/common/layout-bottom.jspf" %>

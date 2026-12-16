@@ -45,5 +45,5 @@
   </div>
  </section>
 </div>
-<script src="${pageContext.request.contextPath}/assets/js/support-flow.js?v=2.4" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/support-flow.js?v=2.5" defer></script>
 <%@ include file="/common/layout-bottom.jspf" %>
