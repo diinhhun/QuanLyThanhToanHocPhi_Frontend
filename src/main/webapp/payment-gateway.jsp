@@ -86,10 +86,17 @@ async function initGateway() {
         document.getElementById('gatewayTransactionCode').textContent = txCode;
         document.getElementById('gatewayAmount').textContent = vnd(feeData.soTienPhaiNop);
 
+        function setGatewayButtonsDisabled(disabled) {
+            ['confirmSuccessBtn', 'confirmFailBtn', 'cancelGatewayBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = disabled;
+            });
+        }
+
         // Button: Confirm Success
         document.getElementById('confirmSuccessBtn').addEventListener('click', async () => {
             const btn = document.getElementById('confirmSuccessBtn');
-            btn.disabled = true;
+            setGatewayButtonsDisabled(true);
             btn.textContent = 'Đang xử lý giao dịch...';
 
             try {
@@ -105,19 +112,19 @@ async function initGateway() {
                 });
                 const payResult = await payRes.json();
                 if (payResult.success) {
-                    showToast('Thanh toán thành công!');
+                    showToast('✓ Thanh toán thành công!', 2000);
                     setTimeout(() => {
                         location.href = 'choose-payment.jsp?fee=' + encodeURIComponent(feeData.maKhoanPhaiThu);
-                    }, 500);
+                    }, 2000);
                 } else {
-                    showToast('Lỗi: ' + (payResult.message || 'Không thể ghi nhận thanh toán'));
-                    btn.disabled = false;
+                    showToast('✕ Thanh toán thất bại: ' + (payResult.message || 'Không thể ghi nhận thanh toán'), 2000);
+                    setGatewayButtonsDisabled(false);
                     btn.textContent = '✓ XÁC NHẬN THANH TOÁN THÀNH CÔNG';
                 }
             } catch (err) {
                 console.error(err);
-                showToast('Lỗi kết nối máy chủ');
-                btn.disabled = false;
+                showToast('✕ Lỗi kết nối máy chủ, thanh toán chưa được ghi nhận.', 2000);
+                setGatewayButtonsDisabled(false);
                 btn.textContent = '✓ XÁC NHẬN THANH TOÁN THÀNH CÔNG';
             }
         });
@@ -125,6 +132,7 @@ async function initGateway() {
         // Button: Simulate Failure
         document.getElementById('confirmFailBtn').addEventListener('click', async () => {
             if (!confirm('Bạn có chắc muốn mô phỏng giao dịch thất bại?')) return;
+            setGatewayButtonsDisabled(true);
             try {
                 const payRes = await fetch('api/payment/confirm', {
                     method: 'POST',
@@ -137,18 +145,24 @@ async function initGateway() {
                     })
                 });
                 const payResult = await payRes.json();
-                showToast('Đã ghi nhận giao dịch thất bại.');
+                if (payResult.success) {
+                    showToast('✕ Thanh toán thất bại! Đã ghi nhận giao dịch thất bại.', 2000);
+                } else {
+                    showToast('✕ Thanh toán thất bại: ' + (payResult.message || 'Không thể ghi nhận giao dịch'), 2000);
+                }
                 setTimeout(() => {
                     location.href = 'choose-payment.jsp?fee=' + encodeURIComponent(feeData.maKhoanPhaiThu);
-                }, 500);
+                }, 2000);
             } catch (err) {
                 console.error(err);
-                showToast('Lỗi kết nối máy chủ');
+                showToast('✕ Lỗi kết nối máy chủ.', 2000);
+                setGatewayButtonsDisabled(false);
             }
         });
 
         // Button: Cancel
         document.getElementById('cancelGatewayBtn').addEventListener('click', async () => {
+            setGatewayButtonsDisabled(true);
             try {
                 await fetch('api/payment/cancel', {
                     method: 'POST',
@@ -159,7 +173,10 @@ async function initGateway() {
                     })
                 });
             } catch (_) {}
-            location.href = 'choose-payment.jsp?fee=' + encodeURIComponent(feeData.maKhoanPhaiThu);
+            showToast('Đã hủy giao dịch thanh toán.', 2000);
+            setTimeout(() => {
+                location.href = 'choose-payment.jsp?fee=' + encodeURIComponent(feeData.maKhoanPhaiThu);
+            }, 2000);
         });
 
     } catch (err) {

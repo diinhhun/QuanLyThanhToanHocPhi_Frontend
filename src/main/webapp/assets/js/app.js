@@ -14,13 +14,13 @@ function escapeHtml(s) {
     }[c]));
 }
 
-function showToast(message) {
+function showToast(message, duration) {
     const t = document.getElementById('toast');
     if (!t) return;
     t.textContent = message;
     t.classList.add('show');
     clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    window.__toastTimer = setTimeout(() => t.classList.remove('show'), typeof duration === 'number' ? duration : 2800);
 }
 
 document.addEventListener('DOMContentLoaded', () => {

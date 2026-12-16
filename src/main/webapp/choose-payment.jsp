@@ -167,7 +167,7 @@ async function loadFeeDetail() {
                 } else if (tx.trangThaiGiaoDich === 'THAT_BAI') {
                     statusClass = 'status-danger';
                     statusText = 'Thất bại';
-                    reason = 'Ngân hàng từ chối giao dịch / Quá thời gian quét mã';
+                    reason = 'Ngân hàng từ chối giao dịch';
                 } else if (tx.trangThaiGiaoDich === 'DA_HUY') {
                     statusClass = 'status-pending';
                     statusText = 'Đã hủy';
