@@ -1,4 +1,4 @@
-﻿USE master;
+USE master;
 GO
 
 IF DB_ID(N'QuanLyThanhToanHocPhi') IS NULL
@@ -155,15 +155,15 @@ GO
 -- 3.1. BẢNG NGUOI_DUNG (1 Admin, 1 Bộ phận hỗ trợ, 4 Sinh viên khớp Wireframe UC01 trang 25)
 INSERT INTO dbo.NGUOI_DUNG (MA_NGUOI_DUNG, TEN_DANG_NHAP, MAT_KHAU_HASH, VAI_TRO, TRANG_THAI_TAI_KHOAN, HO_TEN, EMAIL, SO_DIEN_THOAI)
 VALUES
-    -- Duy nhất 1 tài khoản Admin
-    ('AD001',      'admin',    '$2a$10$7EqJtq98hPqEX7fNZaFWoO.8/DqK12FzR4nB9fB7b8H.2sW4F1a6e', 'Admin',       'HOAT_DONG', N'Quản Trị Viên Hệ Thống', 'admin@ptit.edu.vn',            '0988123456'),
+    -- Duy nhất 1 tài khoản Admin (mật khẩu gốc: 123456)
+    ('AD001',      'admin',    '$2a$10$cz2rW2kHB6KJKMp/BcONa.F738Q9c9NPmHFm.X/wFMoyHWdO8o5Pm', 'Admin',       'HOAT_DONG', N'Quản Trị Viên Hệ Thống', 'admin@ptit.edu.vn',            '0988123456'),
     -- Cán bộ Bộ phận hỗ trợ
-    ('CB001',      'ha.lt',    '$2a$10$7EqJtq98hPqEX7fNZaFWoO.8/DqK12FzR4nB9fB7b8H.2sW4F1a6e', 'BoPhanHoTro', 'HOAT_DONG', N'Lê Thu Hà',              'ha.lt@ptit.edu.vn',            '0905123456'),
+    ('CB001',      'ha.lt',    '$2a$10$cz2rW2kHB6KJKMp/BcONa.F738Q9c9NPmHFm.X/wFMoyHWdO8o5Pm', 'BoPhanHoTro', 'HOAT_DONG', N'Lê Thu Hà',              'ha.lt@ptit.edu.vn',            '0905123456'),
     -- 4 Sinh viên (trong đó Phạm Minh Cường có trạng thái BI_KHOA để test luồng A4 của UC02 & trang 25)
-    ('B24DCTC107', 'an.nv',    '$2a$10$7EqJtq98hPqEX7fNZaFWoO.8/DqK12FzR4nB9fB7b8H.2sW4F1a6e', 'SinhVien',    'HOAT_DONG', N'Nguyễn Văn An',          'an.nv@student.ptit.edu.vn',    '0987654321'),
-    ('B24DCTC088', 'binh.tt',  '$2a$10$7EqJtq98hPqEX7fNZaFWoO.8/DqK12FzR4nB9fB7b8H.2sW4F1a6e', 'SinhVien',    'HOAT_DONG', N'Trần Thanh Bình',        'binh.tt@student.ptit.edu.vn',  '0912345678'),
-    ('B24DCTC102', 'cuong.pm', '$2a$10$7EqJtq98hPqEX7fNZaFWoO.8/DqK12FzR4nB9fB7b8H.2sW4F1a6e', 'SinhVien',    'BI_KHOA',   N'Phạm Minh Cường',        'cuong.pm@student.ptit.edu.vn', '0934567890'),
-    ('B24DCCN001', 'linh.nt',  '$2a$10$7EqJtq98hPqEX7fNZaFWoO.8/DqK12FzR4nB9fB7b8H.2sW4F1a6e', 'SinhVien',    'HOAT_DONG', N'Nguyễn Thùy Linh',       'linh.nt@student.ptit.edu.vn',  '0945678901');
+    ('B24DCTC107', 'an.nv',    '$2a$10$cz2rW2kHB6KJKMp/BcONa.F738Q9c9NPmHFm.X/wFMoyHWdO8o5Pm', 'SinhVien',    'HOAT_DONG', N'Nguyễn Văn An',          'an.nv@student.ptit.edu.vn',    '0987654321'),
+    ('B24DCTC088', 'binh.tt',  '$2a$10$cz2rW2kHB6KJKMp/BcONa.F738Q9c9NPmHFm.X/wFMoyHWdO8o5Pm', 'SinhVien',    'HOAT_DONG', N'Trần Thanh Bình',        'binh.tt@student.ptit.edu.vn',  '0912345678'),
+    ('B24DCTC102', 'cuong.pm', '$2a$10$cz2rW2kHB6KJKMp/BcONa.F738Q9c9NPmHFm.X/wFMoyHWdO8o5Pm', 'SinhVien',    'BI_KHOA',   N'Phạm Minh Cường',        'cuong.pm@student.ptit.edu.vn', '0934567890'),
+    ('B24DCCN001', 'linh.nt',  '$2a$10$cz2rW2kHB6KJKMp/BcONa.F738Q9c9NPmHFm.X/wFMoyHWdO8o5Pm', 'SinhVien',    'HOAT_DONG', N'Nguyễn Thùy Linh',       'linh.nt@student.ptit.edu.vn',  '0945678901');
 GO
 
 -- 3.2. BẢNG SINH_VIEN (Chỉ liên kết các MA_NGUOI_DUNG có VAI_TRO = 'SinhVien')

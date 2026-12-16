@@ -15,22 +15,25 @@ public class PasswordUtil {
         if (plainPassword == null || hashedPassword == null) {
             return false;
         }
-        // Direct match fallback
-        if (plainPassword.equals(hashedPassword)) {
-            return true;
-        }
+        String stored = hashedPassword.trim();
+        boolean isBcrypt = stored.startsWith("$2a$") || stored.startsWith("$2b$") || stored.startsWith("$2y$");
+
         // Compatibility fallback for initial mock seed string
-        if ("123456".equals(plainPassword) && hashedPassword.contains("12FzR4nB9fB7b8H")) {
+        if ("123456".equals(plainPassword) && stored.contains("12FzR4nB9fB7b8H")) {
             return true;
         }
-        try {
-            if (hashedPassword.startsWith("$2a$") || hashedPassword.startsWith("$2b$") || hashedPassword.startsWith("$2y$")) {
-                return BCrypt.checkpw(plainPassword, hashedPassword);
+
+        if (isBcrypt) {
+            try {
+                return BCrypt.checkpw(plainPassword, stored);
+            } catch (Exception e) {
+                System.err.println("Error verifying BCrypt password: " + e.getMessage());
+                return false;
             }
-        } catch (Exception e) {
-            System.err.println("Error verifying BCrypt password: " + e.getMessage());
         }
-        return false;
+
+        // Plaintext fallback only when DB does not store a BCrypt hash
+        return plainPassword.equals(stored);
     }
 
     public static void main(String[] args) {
