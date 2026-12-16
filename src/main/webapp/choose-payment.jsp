@@ -207,6 +207,12 @@ async function loadFeeDetail() {
                 };
             }
         }
+
+        const pendingToast = sessionStorage.getItem('paymentResultToast');
+        if (pendingToast) {
+            sessionStorage.removeItem('paymentResultToast');
+            showToast(pendingToast, 2000);
+        }
     } catch (err) {
         console.error('Error loading fee detail:', err);
         showToast('Lỗi kết nối khi tải chi tiết khoản thu.');
